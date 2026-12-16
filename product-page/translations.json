@@ -13,7 +13,30 @@
         "过滤、搜索、排序与分页",
         "PyPI 包为 fast-generic-api，导入模块为 fast_generic_api；需要 Python 3.11+"
       ],
-      "commandLabel": "安装现有 PyPI 发布包；包名保持不变"
+      "commandLabel": "安装现有 PyPI 发布包；包名保持不变",
+      "operations": [
+        {
+          "id": "example",
+          "title": "运行 API 示例",
+          "body": "在源码仓库中安装包，启动文档中的双资源示例。",
+          "code": "pip install -e \".[test]\"\ncd fast_generic_api/example\npython main.py",
+          "note": "打开 http://127.0.0.1:8000/docs 查看实际路由与请求结构。示例会创建本地应用状态。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "query",
+          "title": "过滤并分页查询资源",
+          "body": "文档中的 UserViewSet 通过配置字段启用过滤、排序、搜索及 limit-offset 分页。",
+          "code": "GET /api/users/?search=alice&ordering=-created_at&limit=20&offset=0",
+          "note": "这是 README 中 UserViewSet 的请求示例，不是本网站提供的在线接口。需在视图配置 search_fields 与 ordering_fields。 · This is a documented example, not live page output. / 此为文档示例，并非页面实时输出。"
+        },
+        {
+          "id": "batch",
+          "title": "批量写入资源",
+          "body": "组合 CreateManyMixin、UpdateManyMixin 或 DestroyManyMixin，提供对应的 /batch/ 操作。",
+          "code": "POST /api/users/batch/\nContent-Type: application/json\n\n{\"items\":[{\"username\":\"alice\",\"email\":\"alice@example.com\"}]}",
+          "note": "为应用配置创建序列化器与 batch_max_size。以上仅为示例输入，产品页不会发送请求。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "en": {
       "name": "Facet",
@@ -25,7 +48,30 @@
         "Filtering, search, ordering, and pagination",
         "PyPI package fast-generic-api; import module fast_generic_api; Python 3.11+"
       ],
-      "commandLabel": "Install the published PyPI package under its existing name"
+      "commandLabel": "Install the published PyPI package under its existing name",
+      "operations": [
+        {
+          "id": "example",
+          "title": "Explore the running API example",
+          "body": "From a source checkout, install the package and start the documented dual-resource example.",
+          "code": "pip install -e \".[test]\"\ncd fast_generic_api/example\npython main.py",
+          "note": "Open http://127.0.0.1:8000/docs to inspect the actual routes and request schemas. The example creates local application state. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "query",
+          "title": "Filter and page a resource",
+          "body": "The documented UserViewSet enables filtering, ordering, search, and limit-offset pagination through its configured fields.",
+          "code": "GET /api/users/?search=alice&ordering=-created_at&limit=20&offset=0",
+          "note": "This is a request example for the README’s UserViewSet, not a live endpoint on this website. Set search_fields and ordering_fields on your view. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "batch",
+          "title": "Write a batch in one request",
+          "body": "Add CreateManyMixin, UpdateManyMixin, or DestroyManyMixin to expose the corresponding /batch/ operation.",
+          "code": "POST /api/users/batch/\nContent-Type: application/json\n\n{\"items\":[{\"username\":\"alice\",\"email\":\"alice@example.com\"}]}",
+          "note": "Configure the create serializer and batch_max_size for your application. This is sample input; no request is sent from the product page. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "command": "pip install fast-generic-api==1.0.1",
     "docs": "https://github.com/fzf54122/facet-api/blob/main/README.md",
