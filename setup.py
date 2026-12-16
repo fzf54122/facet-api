@@ -51,7 +51,7 @@ setup(
     description="DRF-style generic CRUD for FastAPI (Tortoise ORM / SQLAlchemy)",
     long_description=long_description,
     long_description_content_type=long_description_content_type,
-    url="https://github.com/fzf54122/fast_generic_api",
+    url="https://github.com/fzf54122/facet-api",
     classifiers=[
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
@@ -61,4 +61,3 @@ setup(
         "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
     ],
 )
-
