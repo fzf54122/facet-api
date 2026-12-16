@@ -6,26 +6,26 @@
     "zh": {
       "name": "Facet",
       "kind": "FastAPI 通用 API 库",
-      "summary": "用可组合的组件构建 API。",
-      "description": "为 FastAPI 提供类似 DRF 的 CRUD 混入类、通用视图、路由、过滤、分页与权限能力。默认使用 Tortoise ORM，可选 SQLAlchemy 2.x async 后端。",
+      "summary": "组合所需的 API 能力，不必从底层重复搭起。",
+      "description": "Facet 为 FastAPI 带来熟悉的 DRF 风格 CRUD 混入类和通用视图，以及路由、过滤、分页和权限能力。默认使用 Tortoise ORM，也可选 SQLAlchemy 2.x 异步后端。",
       "features": [
         "CRUD 与批量操作、自动路由和自定义 action",
         "过滤、搜索、排序与分页",
         "PyPI 包为 fast-generic-api，导入模块为 fast_generic_api；需要 Python 3.11+"
       ],
-      "commandLabel": "安装现有 PyPI 包，保留原包名"
+      "commandLabel": "安装现有 PyPI 发布包；包名保持不变"
     },
     "en": {
       "name": "Facet",
       "kind": "Generic API library for FastAPI",
-      "summary": "Composable building blocks for API work.",
-      "description": "DRF-style CRUD mixins, generic views, routing, filtering, pagination, and permissions for FastAPI. Tortoise ORM is the default, with an optional SQLAlchemy 2.x async backend.",
+      "summary": "Add the API patterns you need, without rebuilding the plumbing.",
+      "description": "Facet brings familiar DRF-style CRUD mixins and generic views to FastAPI, along with routing, filters, pagination, and permissions. It uses Tortoise ORM by default and offers an optional SQLAlchemy 2.x async backend.",
       "features": [
         "CRUD and batch operations, automatic routing, and custom actions",
         "Filtering, search, ordering, and pagination",
         "PyPI package fast-generic-api; import module fast_generic_api; Python 3.11+"
       ],
-      "commandLabel": "Install the existing PyPI package under its unchanged name"
+      "commandLabel": "Install the published PyPI package under its existing name"
     },
     "command": "pip install fast-generic-api==1.0.1",
     "docs": "https://github.com/fzf54122/facet-api/blob/main/README.md",
