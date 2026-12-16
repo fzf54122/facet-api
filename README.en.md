@@ -117,7 +117,7 @@ pip install fast-generic-api==1.0.1
 pip install "fast-generic-api[sqlalchemy]"
 
 # From source
-git clone git@github.com:fzf54122/fast_generic_api.git
+git clone git@github.com:fzf54122/facet-api.git
 cd fast_generic_api
 pip install -e ".[test]"
 ```
