@@ -108,3 +108,4 @@ conf/prod_env.py
 .venv
 PLAN.md
 .token
+/product-page/dist/
