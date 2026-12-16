@@ -2,7 +2,7 @@
   "facet-api": {
     "slug": "facet-api",
     "repo": "facet-api",
-    "defaultLanguage": "zh",
+    "defaultLanguage": "en",
     "zh": {
       "name": "Facet",
       "kind": "FastAPI 通用 API 库",
