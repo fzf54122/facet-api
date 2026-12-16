@@ -6,7 +6,7 @@
     "zh": {
       "name": "Facet",
       "kind": "FastAPI 通用 API 库",
-      "summary": "组合所需的 API 能力，不必从底层重复搭起。",
+      "summary": "组合 API，少写重复代码。",
       "description": "Facet 为 FastAPI 带来熟悉的 DRF 风格 CRUD 混入类和通用视图，以及路由、过滤、分页和权限能力。默认使用 Tortoise ORM，也可选 SQLAlchemy 2.x 异步后端。",
       "features": [
         "CRUD 与批量操作、自动路由和自定义 action",
@@ -41,7 +41,7 @@
     "en": {
       "name": "Facet",
       "kind": "Generic API library for FastAPI",
-      "summary": "Add the API patterns you need, without rebuilding the plumbing.",
+      "summary": "Compose APIs. Skip repetition.",
       "description": "Facet brings familiar DRF-style CRUD mixins and generic views to FastAPI, along with routing, filters, pagination, and permissions. It uses Tortoise ORM by default and offers an optional SQLAlchemy 2.x async backend.",
       "features": [
         "CRUD and batch operations, automatic routing, and custom actions",

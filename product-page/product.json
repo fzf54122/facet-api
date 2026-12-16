@@ -5,7 +5,7 @@
   "legacySlug": "fast_generic_api",
   "legacyHash": "fast_generic_api",
   "kind": "FastAPI components",
-  "summary": "Add the API patterns you need, without rebuilding the plumbing.",
+  "summary": "Compose APIs. Skip repetition.",
   "description": "Facet brings familiar DRF-style CRUD mixins and generic views to FastAPI, along with routing, filters, pagination, and permissions. It uses Tortoise ORM by default and offers an optional SQLAlchemy 2.x async backend.",
   "color": "#f1b486",
   "screen": "facet",
@@ -21,7 +21,7 @@
   "zh": {
     "name": "Facet",
     "kind": "FastAPI 通用 API 库",
-    "summary": "用可组合的组件构建 API。",
+    "summary": "组合 API，少写重复代码。",
     "description": "为 FastAPI 提供类似 DRF 的 CRUD 混入类、通用视图、路由、过滤、分页与权限能力。默认使用 Tortoise ORM，可选 SQLAlchemy 2.x async 后端。",
     "features": [
       "CRUD 与批量操作、自动路由和自定义 action",
@@ -33,7 +33,7 @@
   "en": {
     "name": "Facet",
     "kind": "Generic API library for FastAPI",
-    "summary": "Composable building blocks for API work.",
+    "summary": "Compose APIs. Skip repetition.",
     "description": "DRF-style CRUD mixins, generic views, routing, filtering, pagination, and permissions for FastAPI. Tortoise ORM is the default, with an optional SQLAlchemy 2.x async backend.",
     "features": [
       "CRUD and batch operations, automatic routing, and custom actions",
@@ -52,7 +52,7 @@
     "zh": {
       "name": "Facet",
       "kind": "FastAPI 通用 API 库",
-      "summary": "用可组合的组件构建 API。",
+      "summary": "组合 API，少写重复代码。",
       "description": "为 FastAPI 提供类似 DRF 的 CRUD 混入类、通用视图、路由、过滤、分页与权限能力。默认使用 Tortoise ORM，可选 SQLAlchemy 2.x async 后端。",
       "features": [
         "CRUD 与批量操作、自动路由和自定义 action",
@@ -64,7 +64,7 @@
     "en": {
       "name": "Facet",
       "kind": "Generic API library for FastAPI",
-      "summary": "Composable building blocks for API work.",
+      "summary": "Compose APIs. Skip repetition.",
       "description": "DRF-style CRUD mixins, generic views, routing, filtering, pagination, and permissions for FastAPI. Tortoise ORM is the default, with an optional SQLAlchemy 2.x async backend.",
       "features": [
         "CRUD and batch operations, automatic routing, and custom actions",
