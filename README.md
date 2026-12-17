@@ -1,34 +1,14 @@
-# 🚀 Fast Generic API
+# 💎 Facet
 
-<div align="center">
+**每个资源开放哪些接口，由你决定。**
 
-**一个功能强大、设计优雅的 FastAPI 自动化 API 框架，提供类似 Django REST Framework 的体验**
+Facet 为 FastAPI 提供 DRF 风格的 ViewSet 和 Mixin。给列表配置搜索、筛选、排序和分页，再按需为资源添加写入或批量操作。
 
-**简体中文** | [English](README.en.md)
+[产品页](https://fzf54122.github.io/facet/) · [快速开始](#快速开始) · [API 参考](#api-参考) · [English](README.en.md) · [作品集](https://fzf54122.github.io/)
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
-[![Tortoise ORM](https://img.shields.io/badge/Tortoise%20ORM-0.20+-orange.svg)](https://tortoise-orm.readthedocs.io/)
-[![PyPI](https://img.shields.io/badge/PyPI-1.0.1-blue.svg)](https://pypi.org/project/fast-generic-api/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+`fast-generic-api` 包提供 `fast_generic_api` 导入接口，默认使用 Tortoise ORM，也支持 SQLAlchemy 2.x 异步模式。
 
-[📖 快速开始](#-快速开始) • [🏗️ 核心功能](#-核心功能) • [📚 API参考](#-api参考) • [🔧 高级配置](#-高级配置) • [🤝 贡献](#-贡献)
-
-</div>
-
-## 🌟 为什么选择 Fast Generic API？
-
-Fast Generic API 是一个专为 FastAPI 设计的自动化 API 框架，提供类似 Django REST Framework 的开发体验，让你能够快速构建高质量的 API 服务。支持 **Tortoise ORM（默认）** 与 **SQLAlchemy 2.x async（可选）**。
-
-<div align="center">
-
-| 🎯 **CRUD自动化** | ⚡ **快速开发** | 🛡️ **类型安全** | 📈 **扩展性强** |
-|:---:|:---:|:---:|:---:|
-| 内置完整 CRUD + 批量操作 | 几行代码即可创建 API | 基于 Pydantic 和 Python 类型注解 | Backend 抽象，易于扩展 |
-
-</div>
-
-当前版本：**1.0.1**（公开 API 冻结，破坏性变更走 major）
+当前版本为 **1.0.1**。公开 API 已冻结，破坏性变更仅随主版本发布。
 
 ## ✨ 核心功能
 
@@ -107,7 +87,7 @@ docs/
 tests/                          # pytest 套件
 ```
 
-## 🚀 快速开始
+## 快速开始
 
 ### ⚡ 安装
 
@@ -119,8 +99,9 @@ pip install fast-generic-api==1.0.1
 pip install "fast-generic-api[sqlalchemy]"
 
 # 从源码
-git clone git@github.com:fzf54122/facet-api.git
-cd fast_generic_api
+
+git clone https://github.com/fzf54122/facet.git
+cd facet
 pip install -e ".[test]"
 ```
 
@@ -234,7 +215,7 @@ python main.py
 # 打开 http://127.0.0.1:8000/docs
 ```
 
-## 📚 API 参考
+## API 参考
 
 ### 可用的 Mixin 类
 

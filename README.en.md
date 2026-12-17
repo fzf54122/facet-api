@@ -1,34 +1,14 @@
-# 🚀 Fast Generic API
+# 💎 Facet
 
-<div align="center">
+**Choose the operations each FastAPI resource exposes.**
 
-**A powerful and elegantly designed FastAPI automation API framework with a Django REST Framework-like experience**
+Facet brings DRF-style ViewSets and mixins to FastAPI. Configure search, filtering, sorting and pagination for a list, then add writes or batch operations where you need them.
 
-[简体中文](README.md) | **English**
+[Product page](https://fzf54122.github.io/facet/) · [Quick start](#quick-start) · [API reference](#api-reference) · [简体中文](README.md) · [Portfolio](https://fzf54122.github.io/)
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
-[![Tortoise ORM](https://img.shields.io/badge/Tortoise%20ORM-0.20+-orange.svg)](https://tortoise-orm.readthedocs.io/)
-[![PyPI](https://img.shields.io/badge/PyPI-1.0.1-blue.svg)](https://pypi.org/project/fast-generic-api/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Install [Fast Generic API](https://pypi.org/project/fast-generic-api/) and import `fast_generic_api`. Facet uses Tortoise ORM by default and also supports async SQLAlchemy 2.x.
 
-[📖 Quick Start](#-quick-start) • [🏗️ Core Features](#-core-features) • [📚 API Reference](#-api-reference) • [🔧 Advanced Configuration](#-advanced-configuration) • [🤝 Contribution](#-contribution)
-
-</div>
-
-## 🌟 Why Choose Fast Generic API?
-
-Fast Generic API is an automation API framework for FastAPI with a DRF-like developer experience. It supports **Tortoise ORM (default)** and **SQLAlchemy 2.x async (optional)**.
-
-<div align="center">
-
-| 🎯 **CRUD Automation** | ⚡ **Rapid Development** | 🛡️ **Type Safety** | 📈 **Extensibility** |
-|:---:|:---:|:---:|:---:|
-| Full CRUD + batch ops | Create APIs in a few lines | Pydantic + type hints | Backend abstraction |
-
-</div>
-
-Current version: **1.0.1** (public API frozen; breaking changes go major)
+The current version is **1.0.1**. The public API is frozen. Breaking changes require a major release.
 
 ## ✨ Core Features
 
@@ -106,7 +86,7 @@ docs/
 tests/
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### ⚡ Install
 
@@ -117,8 +97,9 @@ pip install fast-generic-api==1.0.1
 pip install "fast-generic-api[sqlalchemy]"
 
 # From source
-git clone git@github.com:fzf54122/facet-api.git
-cd fast_generic_api
+
+git clone https://github.com/fzf54122/facet.git
+cd facet
 pip install -e ".[test]"
 ```
 
@@ -232,7 +213,7 @@ python main.py
 # open http://127.0.0.1:8000/docs
 ```
 
-## 📚 API Reference
+## API Reference
 
 ### Available Mixins
 

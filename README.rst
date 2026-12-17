@@ -1,50 +1,16 @@
-🚀 Fast Auto Framework
-======================
+Facet
+=====
 
-.. raw:: html
+**每个资源开放哪些接口，由你决定。**
 
-   <div align="center">
+Facet 为 FastAPI 提供 DRF 风格的 ViewSet 和 Mixin。给列表配置搜索、筛选、排序和分页，再按需为资源添加写入或批量操作。
 
-**一个功能强大、设计优雅的FastAPI自动化API框架，提供类似Django REST Framework的体验**
+`产品页 <https://fzf54122.github.io/facet/>`_ · `使用指南 <README.md>`_ · `English <README.en.md>`_ · `作品集 <https://fzf54122.github.io/>`_
 
-**简体中文** | `English <README.en.md>`_
-
-.. image:: https://img.shields.io/badge/Python-3.11+-blue.svg
-   :target: https://www.python.org/downloads/
-.. image:: https://img.shields.io/badge/FastAPI-0.100+-green.svg
-   :target: https://fastapi.tiangolo.com/
-.. image:: https://img.shields.io/badge/Tortoise%20ORM-0.20+-orange.svg
-   :target: https://tortoise-orm.readthedocs.io/
-.. image:: https://img.shields.io/badge/License-MIT-yellow.svg
-   :target: LICENSE
-
-`📖 快速开始 <#-快速开始>`_ • `🏗️ 核心功能 <#-核心功能>`_ • `📚 API参考 <#-api参考>`_ • `🔧 高级配置 <#-高级配置>`_ • `🤝 贡献 <#-贡献>`_
-
-.. raw:: html
-
-   </div>
-
-🌟 为什么选择 Fast Auto Framework？
-===================================
-
-Fast Auto Framework 是一个专为FastAPI设计的自动化API框架，提供了类似Django REST Framework的开发体验，让你能够快速构建高质量的API服务。
-
-.. raw:: html
-
-   <div align="center">
-
-+--------------+----------------+-------------+----------------+
-| 🎯 **CRUD自动化** | ⚡ **快速开发** | 🛡️ **类型安全** | 📈 **扩展性强** |
-+==============+================+=============+================+
-| 内置完整CRUD操作 | 几行代码即可创建API | 基于Pydantic和Python类型注解 | 模块化设计，易于扩展 |
-+--------------+----------------+-------------+----------------+
-
-.. raw:: html
-
-   </div>
+安装 Fast Generic API 后，通过 ``fast_generic_api`` 导入组件。默认使用 Tortoise ORM，也支持 SQLAlchemy 2.x 异步模式。
 
 ✨ 核心功能
-=========
+==========
 
 🔧 CRUD操作自动化
 -----------------
@@ -98,7 +64,7 @@ Fast Auto Framework 是一个专为FastAPI设计的自动化API框架，提供�
 
 .. code-block::
 
-   fast_auto_framework/
+   facet_api/
    ├── __init__.py                 # 包初始化
    ├── mixins.py                   # CRUD混入类
    ├── generics.py                 # 通用API视图
@@ -123,8 +89,8 @@ Fast Auto Framework 是一个专为FastAPI设计的自动化API框架，提供�
 .. code-block:: bash
 
    # 克隆项目
-   git clone <your-repo-url>
-   cd fast_auto_framework
+   git clone https://github.com/fzf54122/facet.git
+   cd facet
 
    # 安装依赖
    pip install fastapi tortoise-orm pydantic
@@ -184,8 +150,8 @@ Fast Auto Framework 是一个专为FastAPI设计的自动化API框架，提供�
 .. code-block:: python
 
    from fastapi import APIRouter
-   from fast_auto_framework.generics import GenericAPIView
-   from fast_auto_framework import mixins
+   from fast_generic_api.generics import GenericAPIView
+   from fast_generic_api import mixins
    from models import User
    from serializers import UserInDB, UserCreate, UserUpdate
 
@@ -215,7 +181,7 @@ Fast Auto Framework 是一个专为FastAPI设计的自动化API框架，提供�
    from fastapi import FastAPI
    from api.views import router
 
-   app = FastAPI(title="Fast Auto Framework Example")
+   app = FastAPI(title="Facet Example")
    app.include_router(router)
 
    if __name__ == "__main__":
@@ -318,7 +284,7 @@ GenericAPIView配置
 
 .. code-block:: python
 
-   from fast_auto_framework.core.filter import FilterSet
+   from fast_generic_api.core.filter import FilterSet
    from models import User
 
    class UserFilter(FilterSet):
@@ -340,7 +306,7 @@ GenericAPIView配置
 
 .. code-block:: python
 
-   from fast_auto_framework.core.pagination import LimitOffsetPagination
+   from fast_generic_api.core.pagination import LimitOffsetPagination
 
    class CustomPagination(LimitOffsetPagination):
        default_limit = 20
@@ -357,7 +323,7 @@ GenericAPIView配置
 
    from fastapi import Depends
    from fastapi.security import OAuth2PasswordBearer
-   from fast_auto_framework.core.exceptions import HTTPPermissionException
+   from fast_generic_api.core.exceptions import HTTPPermissionException
 
    oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
