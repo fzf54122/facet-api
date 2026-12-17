@@ -1,40 +1,40 @@
 {
-  "facet-api": {
-    "slug": "facet-api",
-    "repo": "facet-api",
+  "facet": {
+    "slug": "facet",
+    "repo": "facet",
     "defaultLanguage": "en",
     "zh": {
       "name": "Facet",
       "kind": "FastAPI 通用 API 库",
       "summary": "组合 API，少写重复代码。",
-      "description": "Facet 为 FastAPI 带来熟悉的 DRF 风格 CRUD 混入类和通用视图，以及路由、过滤、分页和权限能力。默认使用 Tortoise ORM，也可选 SQLAlchemy 2.x 异步后端。",
+      "description": "用 DRF 风格的混入类和通用视图组合 FastAPI 接口。把路由、过滤、分页和权限交给库，按需选择默认的 Tortoise ORM 或 SQLAlchemy 异步后端。",
       "features": [
         "CRUD 与批量操作、自动路由和自定义 action",
         "过滤、搜索、排序与分页",
         "PyPI 包为 fast-generic-api，导入模块为 fast_generic_api；需要 Python 3.11+"
       ],
-      "commandLabel": "安装现有 PyPI 发布包；包名保持不变",
+      "commandLabel": "安装 1.0.1 发布版",
       "operations": [
         {
           "id": "example",
           "title": "运行 API 示例",
-          "body": "在源码仓库中安装包，启动文档中的双资源示例。",
-          "code": "pip install -e \".[test]\"\ncd fast_generic_api/example\npython main.py",
-          "note": "打开 http://127.0.0.1:8000/docs 查看实际路由与请求结构。示例会创建本地应用状态。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "body": "克隆源码并安装依赖，探索 Item 与 Note 两种资源的接口。",
+          "code": "git clone https://github.com/fzf54122/facet.git\ncd facet\npip install -e \".[test]\"\ncd fast_generic_api/example\npython main.py",
+          "note": "需要 Python 3.11+。启动后打开 http://127.0.0.1:8000/docs；示例在本地创建 SQLite 数据库。"
         },
         {
           "id": "query",
           "title": "过滤并分页查询资源",
           "body": "文档中的 UserViewSet 通过配置字段启用过滤、排序、搜索及 limit-offset 分页。",
           "code": "GET /api/users/?search=alice&ordering=-created_at&limit=20&offset=0",
-          "note": "这是 README 中 UserViewSet 的请求示例，不是本网站提供的在线接口。需在视图配置 search_fields 与 ordering_fields。 · This is a documented example, not live page output. / 此为文档示例，并非页面实时输出。"
+          "note": "对应 README 中的 UserViewSet；需配置 search_fields、ordering_fields 与分页类。源码示例使用 /api/items/，而非 /api/users/。"
         },
         {
           "id": "batch",
           "title": "批量写入资源",
           "body": "组合 CreateManyMixin、UpdateManyMixin 或 DestroyManyMixin，提供对应的 /batch/ 操作。",
           "code": "POST /api/users/batch/\nContent-Type: application/json\n\n{\"items\":[{\"username\":\"alice\",\"email\":\"alice@example.com\"}]}",
-          "note": "为应用配置创建序列化器与 batch_max_size。以上仅为示例输入，产品页不会发送请求。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "对应 README 中的 UserViewSet。用 serializer_create_class 定义输入字段，用 batch_max_size 限制单次批量大小。"
         }
       ]
     },
@@ -42,44 +42,70 @@
       "name": "Facet",
       "kind": "Generic API library for FastAPI",
       "summary": "Compose APIs. Skip repetition.",
-      "description": "Facet brings familiar DRF-style CRUD mixins and generic views to FastAPI, along with routing, filters, pagination, and permissions. It uses Tortoise ORM by default and offers an optional SQLAlchemy 2.x async backend.",
+      "description": "Compose FastAPI endpoints with DRF-style mixins and generic views. Reuse routing, filtering, pagination, and permissions, with Tortoise ORM by default or an optional async SQLAlchemy backend.",
       "features": [
         "CRUD and batch operations, automatic routing, and custom actions",
         "Filtering, search, ordering, and pagination",
         "PyPI package fast-generic-api; import module fast_generic_api; Python 3.11+"
       ],
-      "commandLabel": "Install the published PyPI package under its existing name",
+      "commandLabel": "Install the 1.0.1 release",
       "operations": [
         {
           "id": "example",
           "title": "Explore the running API example",
-          "body": "From a source checkout, install the package and start the documented dual-resource example.",
-          "code": "pip install -e \".[test]\"\ncd fast_generic_api/example\npython main.py",
-          "note": "Open http://127.0.0.1:8000/docs to inspect the actual routes and request schemas. The example creates local application state. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "body": "Clone the source, install dependencies, and explore endpoints for both Item and Note resources.",
+          "code": "git clone https://github.com/fzf54122/facet.git\ncd facet\npip install -e \".[test]\"\ncd fast_generic_api/example\npython main.py",
+          "note": "Requires Python 3.11+. Open http://127.0.0.1:8000/docs after startup. The example creates a local SQLite database."
         },
         {
           "id": "query",
           "title": "Filter and page a resource",
           "body": "The documented UserViewSet enables filtering, ordering, search, and limit-offset pagination through its configured fields.",
           "code": "GET /api/users/?search=alice&ordering=-created_at&limit=20&offset=0",
-          "note": "This is a request example for the README’s UserViewSet, not a live endpoint on this website. Set search_fields and ordering_fields on your view. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "For the README’s UserViewSet: configure search_fields, ordering_fields, and a pagination class. The source example uses /api/items/, not /api/users/."
         },
         {
           "id": "batch",
           "title": "Write a batch in one request",
           "body": "Add CreateManyMixin, UpdateManyMixin, or DestroyManyMixin to expose the corresponding /batch/ operation.",
           "code": "POST /api/users/batch/\nContent-Type: application/json\n\n{\"items\":[{\"username\":\"alice\",\"email\":\"alice@example.com\"}]}",
-          "note": "Configure the create serializer and batch_max_size for your application. This is sample input; no request is sent from the product page. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "For the README’s UserViewSet. Define input fields with serializer_create_class and limit each batch with batch_max_size."
         }
       ]
     },
     "command": "pip install fast-generic-api==1.0.1",
-    "docs": "https://github.com/fzf54122/facet-api/blob/main/README.md",
-    "release": null,
-    "tag": "https://github.com/fzf54122/facet-api/tree/v1.0.1",
+    "setupMethods": [
+      {
+        "id": "pip",
+        "label": {
+          "zh": "默认安装",
+          "en": "Default install"
+        },
+        "code": "pip install fast-generic-api==1.0.1",
+        "hint": {
+          "zh": "需要 Python 3.11+。默认包含 Tortoise ORM；在代码中导入 fast_generic_api。",
+          "en": "Requires Python 3.11+. Includes Tortoise ORM by default; import fast_generic_api in your code."
+        }
+      },
+      {
+        "id": "sqlalchemy",
+        "label": {
+          "zh": "SQLAlchemy 可选依赖",
+          "en": "SQLAlchemy extra"
+        },
+        "code": "pip install \"fast-generic-api[sqlalchemy]==1.0.1\"",
+        "hint": {
+          "zh": "添加 SQLAlchemy 异步依赖与 aiosqlite；需在应用中配置 SQLAlchemy 后端。",
+          "en": "Adds async SQLAlchemy dependencies and aiosqlite. Configure the SQLAlchemy backend in your application."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/facet/blob/main/README.md",
+    "tag": "https://github.com/fzf54122/facet/tree/v1.0.1",
     "preserve": [
       "fast-generic-api",
       "fast_generic_api"
-    ]
+    ],
+    "license": "https://github.com/fzf54122/facet/blob/main/LICENSE"
   }
 }
